@@ -6,7 +6,7 @@ const links = [
   { label: "Features", href: "#features" },
   { label: "How It Works", href: "#how-it-works" },
   { label: "Pricing", href: "#pricing" },
-  { label: "Testimonials", href: "#testimonials" },
+  { label: "AI Coach", href: "#ai-coach" },
 ];
 
 export default function Navbar() {

@@ -81,8 +81,8 @@ export default function Hero() {
           <button className="px-8 py-4 rounded-full bg-[#00D084] text-[#0D0D0D] font-semibold text-base hover:bg-[#00D084]/90 transition-all hover:shadow-[0_0_30px_rgba(0,208,132,0.5)] hover:-translate-y-0.5">
             Get Started Free
           </button>
-          <button className="px-8 py-4 rounded-full border border-[#2A2A2A] text-[#F5F5F5] font-semibold text-base hover:border-[#F5F5F5]/40 transition-all inline-flex items-center gap-2">
-            <Play size={16} className="fill-current" /> Watch Demo
+          <button className="px-8 py-4 rounded-full border border-[#2A2A2A] text-[#F5F5F5] font-semibold text-base hover:border-[#00D084]/60 hover:text-[#00D084] transition-all inline-flex items-center gap-2">
+            <Play size={16} className="fill-current" /> Try AI Coach
           </button>
         </motion.div>
 

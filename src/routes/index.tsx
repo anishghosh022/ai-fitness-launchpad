@@ -4,7 +4,7 @@ import Hero from "@/components/Hero";
 import Features from "@/components/Features";
 import HowItWorks from "@/components/HowItWorks";
 import DashboardPreview from "@/components/DashboardPreview";
-import Testimonials from "@/components/Testimonials";
+import AICoach from "@/components/AICoach";
 import Pricing from "@/components/Pricing";
 import CTABanner from "@/components/CTABanner";
 import Footer from "@/components/Footer";
@@ -29,7 +29,7 @@ function Index() {
       <Features />
       <HowItWorks />
       <DashboardPreview />
-      <Testimonials />
+      <AICoach />
       <Pricing />
       <CTABanner />
       <Footer />
