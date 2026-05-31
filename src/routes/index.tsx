@@ -1,29 +1,38 @@
 import { createFileRoute } from "@tanstack/react-router";
+import Navbar from "@/components/Navbar";
+import Hero from "@/components/Hero";
+import Features from "@/components/Features";
+import HowItWorks from "@/components/HowItWorks";
+import DashboardPreview from "@/components/DashboardPreview";
+import Testimonials from "@/components/Testimonials";
+import Pricing from "@/components/Pricing";
+import CTABanner from "@/components/CTABanner";
+import Footer from "@/components/Footer";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Your App" },
-      { name: "description", content: "Replace this with a one-sentence description of your app." },
-      { property: "og:title", content: "Your App" },
-      { property: "og:description", content: "Replace this with a one-sentence description of your app." },
+      { title: "FORMAI — Your AI-Powered Fitness Trainer" },
+      { name: "description", content: "FORMAI uses computer vision and ML to count reps, correct form, and build personalized workout plans in real time." },
+      { property: "og:title", content: "FORMAI — Your AI-Powered Fitness Trainer" },
+      { property: "og:description", content: "Real-time AI fitness coaching, form correction, and personalized plans for 15M+ athletes." },
     ],
   }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <main className="min-h-screen bg-[#0D0D0D] text-[#F5F5F5] antialiased">
+      <Navbar />
+      <Hero />
+      <Features />
+      <HowItWorks />
+      <DashboardPreview />
+      <Testimonials />
+      <Pricing />
+      <CTABanner />
+      <Footer />
+    </main>
   );
 }
