@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 
 const navItems = [
   { label: "Dashboard", icon: LayoutDashboard, to: "/dashboard" },
-  { label: "Workouts", icon: Dumbbell, to: "/dashboard" },
+  { label: "Workouts", icon: Dumbbell, to: "/workouts" },
   { label: "Analytics", icon: BarChart3, to: "/dashboard" },
   { label: "AI Coach", icon: Sparkles, to: "/dashboard" },
   { label: "Progress", icon: TrendingUp, to: "/dashboard" },
@@ -20,8 +20,9 @@ function NavList({ activeLabel, onClick }: { activeLabel: string; onClick?: () =
         const Icon = item.icon;
         const active = item.label === activeLabel;
         return (
-          <button
+          <Link
             key={item.label}
+            to={item.to}
             onClick={onClick}
             className={cn(
               "group relative flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition-all duration-200",
@@ -35,7 +36,7 @@ function NavList({ activeLabel, onClick }: { activeLabel: string; onClick?: () =
             {active && (
               <span className="absolute inset-0 -z-10 rounded-xl shadow-[0_0_24px_-8px_#00D084]" />
             )}
-          </button>
+          </Link>
         );
       })}
     </nav>
