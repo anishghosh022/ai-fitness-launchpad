@@ -2,12 +2,36 @@ import { motion } from "framer-motion";
 import { Camera, Repeat, LineChart, Wand2, TrendingUp, Cpu } from "lucide-react";
 
 const features = [
-  { icon: Camera, title: "Real-Time Posture Correction", desc: "Computer vision detects body alignment and flags issues before injury occurs." },
-  { icon: Repeat, title: "AI Rep Counting", desc: "Automatic, accurate rep detection using pose landmark tracking." },
-  { icon: LineChart, title: "Workout Analytics", desc: "Detailed session breakdowns with trend charts and performance scores." },
-  { icon: Wand2, title: "Personalized Plans", desc: "AI builds weekly programs based on your goals, history, and recovery." },
-  { icon: TrendingUp, title: "Progress Tracking", desc: "Visualize strength gains, streaks, and milestones over time." },
-  { icon: Cpu, title: "Smart Recommendations", desc: "Real-time coaching cues and post-workout improvement suggestions." },
+  {
+    icon: Camera,
+    title: "Real-Time Posture Correction",
+    desc: "Computer vision detects body alignment and flags issues before injury occurs.",
+  },
+  {
+    icon: Repeat,
+    title: "AI Rep Counting",
+    desc: "Automatic, accurate rep detection using pose landmark tracking.",
+  },
+  {
+    icon: LineChart,
+    title: "Workout Analytics",
+    desc: "Detailed session breakdowns with trend charts and performance scores.",
+  },
+  {
+    icon: Wand2,
+    title: "Personalized Plans",
+    desc: "AI builds weekly programs based on your goals, history, and recovery.",
+  },
+  {
+    icon: TrendingUp,
+    title: "Progress Tracking",
+    desc: "Visualize strength gains, streaks, and milestones over time.",
+  },
+  {
+    icon: Cpu,
+    title: "Smart Recommendations",
+    desc: "Real-time coaching cues and post-workout improvement suggestions.",
+  },
 ];
 
 export default function Features() {
@@ -28,7 +52,8 @@ export default function Features() {
             Everything You Need to Train Smarter
           </h2>
           <p className="mt-5 text-lg text-[#B0B0B0]">
-            Six powerful AI tools that work together to give you a personal trainer experience at home.
+            Six powerful AI tools that work together to give you a personal trainer experience at
+            home.
           </p>
         </motion.div>
 

@@ -15,7 +15,13 @@ const plans = [
     name: "Pro",
     monthly: 12.99,
     yearly: 10.39,
-    features: ["Unlimited workouts", "Advanced analytics", "AI personalized plans", "1-year history", "Priority support"],
+    features: [
+      "Unlimited workouts",
+      "Advanced analytics",
+      "AI personalized plans",
+      "1-year history",
+      "Priority support",
+    ],
     cta: "Start Free Trial",
     style: "popular" as const,
   },
@@ -23,7 +29,13 @@ const plans = [
     name: "Elite",
     monthly: 24.99,
     yearly: 19.99,
-    features: ["Everything in Pro", "Live AI coaching", "Biomechanical analysis", "Nutrition tracking", "1-on-1 support"],
+    features: [
+      "Everything in Pro",
+      "Live AI coaching",
+      "Biomechanical analysis",
+      "Nutrition tracking",
+      "1-on-1 support",
+    ],
     cta: "Go Elite",
     style: "elite" as const,
   },
@@ -48,7 +60,9 @@ export default function Pricing() {
         </motion.div>
 
         <div className="flex items-center justify-center gap-4 mb-12">
-          <span className={`text-sm ${!yearly ? "text-[#F5F5F5]" : "text-[#B0B0B0]"}`}>Monthly</span>
+          <span className={`text-sm ${!yearly ? "text-[#F5F5F5]" : "text-[#B0B0B0]"}`}>
+            Monthly
+          </span>
           <button
             role="switch"
             aria-checked={yearly}
@@ -56,7 +70,9 @@ export default function Pricing() {
             onClick={() => setYearly(!yearly)}
             className={`relative w-12 h-6 rounded-full transition-colors ${yearly ? "bg-[#00D084]" : "bg-[#2A2A2A]"}`}
           >
-            <span className={`absolute top-0.5 left-0.5 w-5 h-5 rounded-full bg-[#F5F5F5] transition-transform ${yearly ? "translate-x-6" : ""}`} />
+            <span
+              className={`absolute top-0.5 left-0.5 w-5 h-5 rounded-full bg-[#F5F5F5] transition-transform ${yearly ? "translate-x-6" : ""}`}
+            />
           </button>
           <span className={`text-sm ${yearly ? "text-[#F5F5F5]" : "text-[#B0B0B0]"}`}>Yearly</span>
           {yearly && (
@@ -82,8 +98,8 @@ export default function Pricing() {
                   isPopular
                     ? "bg-[#1E1E1E] border-[#00D084] shadow-[0_0_40px_rgba(0,208,132,0.2)] md:-translate-y-2"
                     : isElite
-                    ? "bg-[#0D1F14] border-[#00D084]"
-                    : "bg-[#1E1E1E] border-[#2A2A2A]"
+                      ? "bg-[#0D1F14] border-[#00D084]"
+                      : "bg-[#1E1E1E] border-[#2A2A2A]"
                 }`}
               >
                 {isPopular && (

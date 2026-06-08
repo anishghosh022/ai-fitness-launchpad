@@ -69,7 +69,8 @@ export default function Hero() {
           transition={{ duration: 0.6, delay: 0.2 }}
           className="mt-6 text-lg md:text-xl text-[#B0B0B0] max-w-2xl mx-auto leading-relaxed"
         >
-          FORMAI uses computer vision and machine learning to count your reps, correct your form, and build personalized workout plans — in real time.
+          FORMAI uses computer vision and machine learning to count your reps, correct your form,
+          and build personalized workout plans — in real time.
         </motion.p>
 
         <motion.div
@@ -83,22 +84,19 @@ export default function Hero() {
           </button> */}
 
           <a href="/dashboard">
-    <button className="px-8 py-4 rounded-full bg-[#00D084] text-[#0D0D0D] font-semibold text-base hover:bg-[#00D084]/90 transition-all hover:shadow-[0_0_30px_rgba(0,208,132,0.5)] hover:-translate-y-0.5">
-      Get Started Free
-    </button>
-  </a>
+            <button className="px-8 py-4 rounded-full bg-[#00D084] text-[#0D0D0D] font-semibold text-base hover:bg-[#00D084]/90 transition-all hover:shadow-[0_0_30px_rgba(0,208,132,0.5)] hover:-translate-y-0.5">
+              Get Started Free
+            </button>
+          </a>
           <button className="px-8 py-4 rounded-full border border-[#2A2A2A] text-[#F5F5F5] font-semibold text-base hover:border-[#00D084]/60 hover:text-[#00D084] transition-all inline-flex items-center gap-2">
             <Play size={16} className="fill-current" /> Try AI Coach
           </button>
 
-            
-
-  {/* <a href="/dashboard">
+          {/* <a href="/dashboard">
     <button className="px-8 py-4 rounded-full border border-[#2A2A2A] text-[#F5F5F5] font-semibold text-base hover:border-[#00D084]/60 hover:text-[#00D084] transition-all inline-flex items-center gap-2">
       <Play size={16} className="fill-current" /> Try AI Coach
     </button>
   </a> */}
-
         </motion.div>
 
         <motion.div
@@ -107,11 +105,17 @@ export default function Hero() {
           transition={{ duration: 0.6, delay: 0.4 }}
           className="mt-10 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-sm text-[#B0B0B0]"
         >
-          <span><strong className="text-[#F5F5F5]">15M+</strong> Downloads</span>
+          <span>
+            <strong className="text-[#F5F5F5]">15M+</strong> Downloads
+          </span>
           <span className="hidden sm:inline h-4 w-px bg-[#2A2A2A]" />
-          <span><strong className="text-[#F5F5F5]">120M+</strong> Workouts Logged</span>
+          <span>
+            <strong className="text-[#F5F5F5]">120M+</strong> Workouts Logged
+          </span>
           <span className="hidden sm:inline h-4 w-px bg-[#2A2A2A]" />
-          <span><strong className="text-[#F5F5F5]">4.8★</strong> App Rating</span>
+          <span>
+            <strong className="text-[#F5F5F5]">4.8★</strong> App Rating
+          </span>
         </motion.div>
 
         {/* App preview */}
@@ -158,12 +162,29 @@ export default function Hero() {
                   <div className="h-40">
                     <ResponsiveContainer width="100%" height="100%">
                       <LineChart data={chartData}>
-                        <XAxis dataKey="d" axisLine={false} tickLine={false} tick={{ fill: "#B0B0B0", fontSize: 11 }} />
+                        <XAxis
+                          dataKey="d"
+                          axisLine={false}
+                          tickLine={false}
+                          tick={{ fill: "#B0B0B0", fontSize: 11 }}
+                        />
                         <Tooltip
-                          contentStyle={{ background: "#0D0D0D", border: "1px solid #2A2A2A", borderRadius: 8, fontSize: 12 }}
+                          contentStyle={{
+                            background: "#0D0D0D",
+                            border: "1px solid #2A2A2A",
+                            borderRadius: 8,
+                            fontSize: 12,
+                          }}
                           labelStyle={{ color: "#F5F5F5" }}
                         />
-                        <Line type="monotone" dataKey="v" stroke="#00D084" strokeWidth={2.5} dot={{ fill: "#00D084", r: 3 }} activeDot={{ r: 5 }} />
+                        <Line
+                          type="monotone"
+                          dataKey="v"
+                          stroke="#00D084"
+                          strokeWidth={2.5}
+                          dot={{ fill: "#00D084", r: 3 }}
+                          activeDot={{ r: 5 }}
+                        />
                       </LineChart>
                     </ResponsiveContainer>
                   </div>
@@ -174,8 +195,13 @@ export default function Hero() {
                     <svg viewBox="0 0 100 100" className="w-full h-full -rotate-90">
                       <circle cx="50" cy="50" r="42" fill="none" stroke="#2A2A2A" strokeWidth="8" />
                       <circle
-                        cx="50" cy="50" r="42" fill="none"
-                        stroke="#00D084" strokeWidth="8" strokeLinecap="round"
+                        cx="50"
+                        cy="50"
+                        r="42"
+                        fill="none"
+                        stroke="#00D084"
+                        strokeWidth="8"
+                        strokeLinecap="round"
                         strokeDasharray={`${0.72 * 2 * Math.PI * 42} ${2 * Math.PI * 42}`}
                       />
                     </svg>

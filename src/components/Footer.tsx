@@ -26,7 +26,10 @@ export default function Footer() {
                 <ul className="space-y-3">
                   {c.links.map((l) => (
                     <li key={l}>
-                      <a href="#" className="text-sm text-[#B0B0B0] hover:text-[#00D084] transition-colors">
+                      <a
+                        href="#"
+                        className="text-sm text-[#B0B0B0] hover:text-[#00D084] transition-colors"
+                      >
                         {l}
                       </a>
                     </li>

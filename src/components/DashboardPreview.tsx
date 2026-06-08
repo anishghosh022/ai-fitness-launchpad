@@ -65,7 +65,10 @@ export default function DashboardPreview() {
               </div>
               <div className="space-y-1">
                 {stats.map(([label, value]) => (
-                  <div key={label} className="flex items-center justify-between py-3 border-b border-[#2A2A2A] last:border-0">
+                  <div
+                    key={label}
+                    className="flex items-center justify-between py-3 border-b border-[#2A2A2A] last:border-0"
+                  >
                     <span className="text-sm text-[#B0B0B0]">{label}</span>
                     <span className="text-sm font-semibold text-[#F5F5F5]">{value}</span>
                   </div>
@@ -76,7 +79,9 @@ export default function DashboardPreview() {
             <div className="lg:col-span-2 space-y-4 md:space-y-6">
               <div className="bg-[#1E1E1E] rounded-2xl p-5 md:p-6 border border-[#2A2A2A]">
                 <div className="flex items-center justify-between mb-4">
-                  <h3 className="text-sm md:text-base font-semibold text-[#F5F5F5]">Weekly Calories Burned</h3>
+                  <h3 className="text-sm md:text-base font-semibold text-[#F5F5F5]">
+                    Weekly Calories Burned
+                  </h3>
                   <span className="text-xs text-[#00D084]">This Week</span>
                 </div>
                 <div className="h-56">
@@ -88,9 +93,28 @@ export default function DashboardPreview() {
                           <stop offset="100%" stopColor="#00D084" stopOpacity={0} />
                         </linearGradient>
                       </defs>
-                      <XAxis dataKey="d" axisLine={false} tickLine={false} tick={{ fill: "#B0B0B0", fontSize: 12 }} />
-                      <Tooltip contentStyle={{ background: "#0D0D0D", border: "1px solid #2A2A2A", borderRadius: 8, fontSize: 12 }} labelStyle={{ color: "#F5F5F5" }} />
-                      <Area type="monotone" dataKey="v" stroke="#00D084" strokeWidth={2.5} fill="url(#cal)" />
+                      <XAxis
+                        dataKey="d"
+                        axisLine={false}
+                        tickLine={false}
+                        tick={{ fill: "#B0B0B0", fontSize: 12 }}
+                      />
+                      <Tooltip
+                        contentStyle={{
+                          background: "#0D0D0D",
+                          border: "1px solid #2A2A2A",
+                          borderRadius: 8,
+                          fontSize: 12,
+                        }}
+                        labelStyle={{ color: "#F5F5F5" }}
+                      />
+                      <Area
+                        type="monotone"
+                        dataKey="v"
+                        stroke="#00D084"
+                        strokeWidth={2.5}
+                        fill="url(#cal)"
+                      />
                     </AreaChart>
                   </ResponsiveContainer>
                 </div>

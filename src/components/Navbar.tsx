@@ -23,13 +23,14 @@ export default function Navbar() {
   return (
     <nav
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? "backdrop-blur-xl bg-[#0D0D0D]/80 border-b border-[#2A2A2A]"
-          : "bg-transparent"
+        scrolled ? "backdrop-blur-xl bg-[#0D0D0D]/80 border-b border-[#2A2A2A]" : "bg-transparent"
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 md:h-16 flex items-center justify-between">
-        <a href="#hero" className="flex items-center gap-1.5 text-[#F5F5F5] font-bold text-xl tracking-tight">
+        <a
+          href="#hero"
+          className="flex items-center gap-1.5 text-[#F5F5F5] font-bold text-xl tracking-tight"
+        >
           FORMAI
           <span className="w-1.5 h-1.5 rounded-full bg-[#00D084] mt-2" />
         </a>

@@ -10,12 +10,29 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as WorkoutsRouteImport } from './routes/workouts'
+import { Route as ProgressRouteImport } from './routes/progress'
+import { Route as FitnessProfileRouteImport } from './routes/fitness-profile'
 import { Route as DashboardRouteImport } from './routes/dashboard'
+import { Route as AiWorkoutRouteImport } from './routes/ai-workout'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as WorkoutExerciseIdRouteImport } from './routes/workout/$exerciseId'
+import { Route as AuthSignupRouteImport } from './routes/auth/signup'
+import { Route as AuthLoginRouteImport } from './routes/auth/login'
+import { Route as AuthCallbackRouteImport } from './routes/auth/callback'
 
 const WorkoutsRoute = WorkoutsRouteImport.update({
   id: '/workouts',
   path: '/workouts',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProgressRoute = ProgressRouteImport.update({
+  id: '/progress',
+  path: '/progress',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FitnessProfileRoute = FitnessProfileRouteImport.update({
+  id: '/fitness-profile',
+  path: '/fitness-profile',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DashboardRoute = DashboardRouteImport.update({
@@ -23,40 +40,124 @@ const DashboardRoute = DashboardRouteImport.update({
   path: '/dashboard',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AiWorkoutRoute = AiWorkoutRouteImport.update({
+  id: '/ai-workout',
+  path: '/ai-workout',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WorkoutExerciseIdRoute = WorkoutExerciseIdRouteImport.update({
+  id: '/workout/$exerciseId',
+  path: '/workout/$exerciseId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthSignupRoute = AuthSignupRouteImport.update({
+  id: '/auth/signup',
+  path: '/auth/signup',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthLoginRoute = AuthLoginRouteImport.update({
+  id: '/auth/login',
+  path: '/auth/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthCallbackRoute = AuthCallbackRouteImport.update({
+  id: '/auth/callback',
+  path: '/auth/callback',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/ai-workout': typeof AiWorkoutRoute
   '/dashboard': typeof DashboardRoute
+  '/fitness-profile': typeof FitnessProfileRoute
+  '/progress': typeof ProgressRoute
   '/workouts': typeof WorkoutsRoute
+  '/auth/callback': typeof AuthCallbackRoute
+  '/auth/login': typeof AuthLoginRoute
+  '/auth/signup': typeof AuthSignupRoute
+  '/workout/$exerciseId': typeof WorkoutExerciseIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/ai-workout': typeof AiWorkoutRoute
   '/dashboard': typeof DashboardRoute
+  '/fitness-profile': typeof FitnessProfileRoute
+  '/progress': typeof ProgressRoute
   '/workouts': typeof WorkoutsRoute
+  '/auth/callback': typeof AuthCallbackRoute
+  '/auth/login': typeof AuthLoginRoute
+  '/auth/signup': typeof AuthSignupRoute
+  '/workout/$exerciseId': typeof WorkoutExerciseIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/ai-workout': typeof AiWorkoutRoute
   '/dashboard': typeof DashboardRoute
+  '/fitness-profile': typeof FitnessProfileRoute
+  '/progress': typeof ProgressRoute
   '/workouts': typeof WorkoutsRoute
+  '/auth/callback': typeof AuthCallbackRoute
+  '/auth/login': typeof AuthLoginRoute
+  '/auth/signup': typeof AuthSignupRoute
+  '/workout/$exerciseId': typeof WorkoutExerciseIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/dashboard' | '/workouts'
+  fullPaths:
+    | '/'
+    | '/ai-workout'
+    | '/dashboard'
+    | '/fitness-profile'
+    | '/progress'
+    | '/workouts'
+    | '/auth/callback'
+    | '/auth/login'
+    | '/auth/signup'
+    | '/workout/$exerciseId'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/dashboard' | '/workouts'
-  id: '__root__' | '/' | '/dashboard' | '/workouts'
+  to:
+    | '/'
+    | '/ai-workout'
+    | '/dashboard'
+    | '/fitness-profile'
+    | '/progress'
+    | '/workouts'
+    | '/auth/callback'
+    | '/auth/login'
+    | '/auth/signup'
+    | '/workout/$exerciseId'
+  id:
+    | '__root__'
+    | '/'
+    | '/ai-workout'
+    | '/dashboard'
+    | '/fitness-profile'
+    | '/progress'
+    | '/workouts'
+    | '/auth/callback'
+    | '/auth/login'
+    | '/auth/signup'
+    | '/workout/$exerciseId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AiWorkoutRoute: typeof AiWorkoutRoute
   DashboardRoute: typeof DashboardRoute
+  FitnessProfileRoute: typeof FitnessProfileRoute
+  ProgressRoute: typeof ProgressRoute
   WorkoutsRoute: typeof WorkoutsRoute
+  AuthCallbackRoute: typeof AuthCallbackRoute
+  AuthLoginRoute: typeof AuthLoginRoute
+  AuthSignupRoute: typeof AuthSignupRoute
+  WorkoutExerciseIdRoute: typeof WorkoutExerciseIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -68,11 +169,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WorkoutsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/progress': {
+      id: '/progress'
+      path: '/progress'
+      fullPath: '/progress'
+      preLoaderRoute: typeof ProgressRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/fitness-profile': {
+      id: '/fitness-profile'
+      path: '/fitness-profile'
+      fullPath: '/fitness-profile'
+      preLoaderRoute: typeof FitnessProfileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/dashboard': {
       id: '/dashboard'
       path: '/dashboard'
       fullPath: '/dashboard'
       preLoaderRoute: typeof DashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ai-workout': {
+      id: '/ai-workout'
+      path: '/ai-workout'
+      fullPath: '/ai-workout'
+      preLoaderRoute: typeof AiWorkoutRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/': {
@@ -82,13 +204,48 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/workout/$exerciseId': {
+      id: '/workout/$exerciseId'
+      path: '/workout/$exerciseId'
+      fullPath: '/workout/$exerciseId'
+      preLoaderRoute: typeof WorkoutExerciseIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth/signup': {
+      id: '/auth/signup'
+      path: '/auth/signup'
+      fullPath: '/auth/signup'
+      preLoaderRoute: typeof AuthSignupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth/login': {
+      id: '/auth/login'
+      path: '/auth/login'
+      fullPath: '/auth/login'
+      preLoaderRoute: typeof AuthLoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth/callback': {
+      id: '/auth/callback'
+      path: '/auth/callback'
+      fullPath: '/auth/callback'
+      preLoaderRoute: typeof AuthCallbackRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AiWorkoutRoute: AiWorkoutRoute,
   DashboardRoute: DashboardRoute,
+  FitnessProfileRoute: FitnessProfileRoute,
+  ProgressRoute: ProgressRoute,
   WorkoutsRoute: WorkoutsRoute,
+  AuthCallbackRoute: AuthCallbackRoute,
+  AuthLoginRoute: AuthLoginRoute,
+  AuthSignupRoute: AuthSignupRoute,
+  WorkoutExerciseIdRoute: WorkoutExerciseIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

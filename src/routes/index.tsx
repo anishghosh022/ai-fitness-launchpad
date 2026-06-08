@@ -13,9 +13,17 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "FORMAI — Your AI-Powered Fitness Trainer" },
-      { name: "description", content: "FORMAI uses computer vision and ML to count reps, correct form, and build personalized workout plans in real time." },
+      {
+        name: "description",
+        content:
+          "FORMAI uses computer vision and ML to count reps, correct form, and build personalized workout plans in real time.",
+      },
       { property: "og:title", content: "FORMAI — Your AI-Powered Fitness Trainer" },
-      { property: "og:description", content: "Real-time AI fitness coaching, form correction, and personalized plans for 15M+ athletes." },
+      {
+        property: "og:description",
+        content:
+          "Real-time AI fitness coaching, form correction, and personalized plans for 15M+ athletes.",
+      },
     ],
   }),
   component: Index,

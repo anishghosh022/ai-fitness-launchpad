@@ -1,16 +1,25 @@
 import { useState } from "react";
-import { Link, useRouterState } from "@tanstack/react-router";
-import { LayoutDashboard, Dumbbell, BarChart3, Sparkles, TrendingUp, Settings, Menu, X, Zap } from "lucide-react";
+import { Link } from "@tanstack/react-router";
+import {
+  LayoutDashboard,
+  Dumbbell,
+  TrendingUp,
+  Menu,
+  X,
+  Zap,
+  LogOut,
+  UserCircle,
+} from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
+import { useAuth } from "@/lib/auth/AuthProvider";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
 const navItems = [
   { label: "Dashboard", icon: LayoutDashboard, to: "/dashboard" },
   { label: "Workouts", icon: Dumbbell, to: "/workouts" },
-  { label: "Analytics", icon: BarChart3, to: "/dashboard" },
-  { label: "AI Coach", icon: Sparkles, to: "/dashboard" },
-  { label: "Progress", icon: TrendingUp, to: "/dashboard" },
-  { label: "Settings", icon: Settings, to: "/dashboard" },
+  { label: "Progress", icon: TrendingUp, to: "/progress" },
+  { label: "Profile", icon: UserCircle, to: "/fitness-profile" },
 ];
 
 function NavList({ activeLabel, onClick }: { activeLabel: string; onClick?: () => void }) {
@@ -43,8 +52,24 @@ function NavList({ activeLabel, onClick }: { activeLabel: string; onClick?: () =
   );
 }
 
+function getInitials(name: string | null | undefined): string {
+  if (!name) return "?";
+  return name
+    .split(" ")
+    .map((n) => n[0])
+    .join("")
+    .toUpperCase()
+    .slice(0, 2);
+}
+
 export default function Sidebar({ activeLabel = "Dashboard" }: { activeLabel?: string }) {
   const [open, setOpen] = useState(false);
+  const { user, profile, signOut } = useAuth();
+
+  const displayName = profile?.full_name ?? user?.user_metadata?.full_name ?? user?.email ?? "You";
+  const plan = profile?.plan ?? "free";
+  const initials = getInitials(profile?.full_name ?? user?.user_metadata?.full_name);
+  const avatarUrl = profile?.avatar_url ?? user?.user_metadata?.avatar_url ?? null;
 
   return (
     <>
@@ -68,9 +93,26 @@ export default function Sidebar({ activeLabel = "Dashboard" }: { activeLabel?: s
         <div className="flex-1 py-6">
           <NavList activeLabel={activeLabel} />
         </div>
-        <div className="m-4 rounded-2xl border border-[#2A2A2A] bg-[#1A1A1A] p-4">
-          <p className="text-xs font-medium text-[#00D084]">PRO PLAN</p>
-          <p className="mt-1 text-sm text-[#B0B0B0]">Unlock advanced AI insights</p>
+        <div className="m-4 rounded-2xl border border-[#2A2A2A] bg-[#1A1A1A] p-3 space-y-3">
+          <div className="flex items-center gap-3">
+            <Avatar className="h-8 w-8 shrink-0">
+              {avatarUrl && <AvatarImage src={avatarUrl} alt={displayName} />}
+              <AvatarFallback className="bg-[#00D084]/10 text-[#00D084] text-xs font-semibold">
+                {initials}
+              </AvatarFallback>
+            </Avatar>
+            <div className="min-w-0">
+              <p className="text-sm font-medium text-[#F5F5F5] truncate">{displayName}</p>
+              <p className="text-xs text-[#00D084] uppercase tracking-wide">{plan} plan</p>
+            </div>
+          </div>
+          <button
+            onClick={signOut}
+            className="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-xs text-[#B0B0B0] hover:text-red-400 hover:bg-red-500/10 transition-colors"
+          >
+            <LogOut className="h-3.5 w-3.5" />
+            Sign out
+          </button>
         </div>
       </aside>
 
@@ -99,7 +141,11 @@ export default function Sidebar({ activeLabel = "Dashboard" }: { activeLabel?: s
                   </div>
                   <span className="text-lg font-bold text-[#F5F5F5]">FORMAI</span>
                 </div>
-                <button onClick={() => setOpen(false)} aria-label="Close menu" className="text-[#B0B0B0]">
+                <button
+                  onClick={() => setOpen(false)}
+                  aria-label="Close menu"
+                  className="text-[#B0B0B0]"
+                >
                   <X className="h-5 w-5" />
                 </button>
               </div>

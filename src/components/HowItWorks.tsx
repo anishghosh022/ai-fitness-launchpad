@@ -2,9 +2,21 @@ import { motion } from "framer-motion";
 import { Zap, Camera, BarChart3 } from "lucide-react";
 
 const steps = [
-  { icon: Zap, title: "Set Up Your Profile", desc: "Tell FORMAI your goals, fitness level, and available equipment." },
-  { icon: Camera, title: "Start Your Workout", desc: "Point your camera and let the AI track every movement in real time." },
-  { icon: BarChart3, title: "Track Your Progress", desc: "Review your analytics, form scores, and personalized next steps." },
+  {
+    icon: Zap,
+    title: "Set Up Your Profile",
+    desc: "Tell FORMAI your goals, fitness level, and available equipment.",
+  },
+  {
+    icon: Camera,
+    title: "Start Your Workout",
+    desc: "Point your camera and let the AI track every movement in real time.",
+  },
+  {
+    icon: BarChart3,
+    title: "Track Your Progress",
+    desc: "Review your analytics, form scores, and personalized next steps.",
+  },
 ];
 
 export default function HowItWorks() {
