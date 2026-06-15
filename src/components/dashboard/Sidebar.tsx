@@ -9,6 +9,7 @@ import {
   Zap,
   LogOut,
   UserCircle,
+  Home,
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
@@ -16,6 +17,7 @@ import { useAuth } from "@/lib/auth/AuthProvider";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
 const navItems = [
+  { label: "Home", icon: Home, to: "/" },
   { label: "Dashboard", icon: LayoutDashboard, to: "/dashboard" },
   { label: "Workouts", icon: Dumbbell, to: "/workouts" },
   { label: "Progress", icon: TrendingUp, to: "/progress" },
@@ -71,6 +73,15 @@ export default function Sidebar({ activeLabel = "Dashboard" }: { activeLabel?: s
   const initials = getInitials(profile?.full_name ?? user?.user_metadata?.full_name);
   const avatarUrl = profile?.avatar_url ?? user?.user_metadata?.avatar_url ?? null;
 
+  const LogoSection = () => (
+    <div className="flex items-center gap-2">
+      <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#00D084]/10 ring-1 ring-[#00D084]/30">
+        <Zap className="h-5 w-5 text-[#00D084]" />
+      </div>
+      <span className="text-lg font-bold tracking-tight text-[#F5F5F5]">FORMAI</span>
+    </div>
+  );
+
   return (
     <>
       {/* Mobile trigger */}
@@ -84,11 +95,14 @@ export default function Sidebar({ activeLabel = "Dashboard" }: { activeLabel?: s
 
       {/* Desktop sidebar */}
       <aside className="hidden md:flex fixed inset-y-0 left-0 z-40 w-[280px] flex-col border-r border-[#2A2A2A] bg-[#0D0D0D]">
-        <div className="flex items-center gap-2 px-6 py-6 border-b border-[#2A2A2A]">
-          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#00D084]/10 ring-1 ring-[#00D084]/30">
-            <Zap className="h-5 w-5 text-[#00D084]" />
-          </div>
-          <span className="text-lg font-bold tracking-tight text-[#F5F5F5]">FORMAI</span>
+        <div className="px-6 py-6 border-b border-[#2A2A2A]">
+          <Link
+            to="/"
+            className="inline-flex transition-all duration-200 hover:scale-[1.02] hover:drop-shadow-[0_0_12px_rgba(0,208,132,0.4)] cursor-pointer"
+            aria-label="Go to homepage"
+          >
+            <LogoSection />
+          </Link>
         </div>
         <div className="flex-1 py-6">
           <NavList activeLabel={activeLabel} />
@@ -135,12 +149,19 @@ export default function Sidebar({ activeLabel = "Dashboard" }: { activeLabel?: s
               className="fixed inset-y-0 left-0 z-50 w-[280px] flex flex-col border-r border-[#2A2A2A] bg-[#0D0D0D] md:hidden"
             >
               <div className="flex items-center justify-between px-6 py-6 border-b border-[#2A2A2A]">
-                <div className="flex items-center gap-2">
-                  <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#00D084]/10 ring-1 ring-[#00D084]/30">
-                    <Zap className="h-5 w-5 text-[#00D084]" />
+                <Link
+                  to="/"
+                  onClick={() => setOpen(false)}
+                  className="inline-flex transition-all duration-200 hover:scale-[1.02] hover:drop-shadow-[0_0_12px_rgba(0,208,132,0.4)] cursor-pointer"
+                  aria-label="Go to homepage"
+                >
+                  <div className="flex items-center gap-2">
+                    <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#00D084]/10 ring-1 ring-[#00D084]/30">
+                      <Zap className="h-5 w-5 text-[#00D084]" />
+                    </div>
+                    <span className="text-lg font-bold text-[#F5F5F5]">FORMAI</span>
                   </div>
-                  <span className="text-lg font-bold text-[#F5F5F5]">FORMAI</span>
-                </div>
+                </Link>
                 <button
                   onClick={() => setOpen(false)}
                   aria-label="Close menu"

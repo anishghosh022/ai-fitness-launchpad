@@ -136,7 +136,6 @@ function ProgressContent() {
       <div className="md:pl-[280px]">
         <TopNavbar />
         <main className="px-4 md:px-8 py-6 md:py-8 space-y-8 max-w-[1600px] mx-auto">
-
           {/* ── Hero header ────────────────────────────────────────────── */}
           <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
             <div>

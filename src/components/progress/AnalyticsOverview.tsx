@@ -79,7 +79,8 @@ export default function AnalyticsOverview({ data, isLoading }: Props) {
   const roundedMinutes = Math.round(totalMinutes);
   const totalHours = Math.floor(roundedMinutes / 60);
   const remainingMins = roundedMinutes % 60;
-  const durationDisplay = totalHours > 0 ? `${totalHours}h ${remainingMins}m` : `${roundedMinutes}m`;
+  const durationDisplay =
+    totalHours > 0 ? `${totalHours}h ${remainingMins}m` : `${roundedMinutes}m`;
 
   const stats = [
     {

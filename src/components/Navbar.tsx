@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
+import { Link } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
 
 const links = [
@@ -9,9 +10,12 @@ const links = [
   { label: "AI Coach", href: "#ai-coach" },
 ];
 
+const sectionIds = links.map((l) => l.href.slice(1));
+
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [active, setActive] = useState<string>("");
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -20,49 +24,83 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  useEffect(() => {
+    const sections = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null);
+
+    if (sections.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setActive(entry.target.id);
+            break;
+          }
+        }
+      },
+      { rootMargin: "-45% 0px -50% 0px", threshold: 0 },
+    );
+
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <nav
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled ? "backdrop-blur-xl bg-[#0D0D0D]/80 border-b border-[#2A2A2A]" : "bg-transparent"
+        scrolled
+          ? "backdrop-blur-xl bg-[#050505]/80 border-b border-[#2A2A2A] shadow-[0_1px_0_rgba(0,245,160,0.08)]"
+          : "bg-transparent border-b border-transparent"
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 md:h-16 flex items-center justify-between">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 md:h-20 grid grid-cols-2 md:grid-cols-3 items-center">
         <a
           href="#hero"
-          className="flex items-center gap-1.5 text-[#F5F5F5] font-bold text-xl tracking-tight"
+          className="justify-self-start flex items-baseline gap-1.5 text-2xl md:text-[1.75rem] font-extrabold tracking-tight transition-opacity hover:opacity-80"
         >
-          FORMAI
-          <span className="w-1.5 h-1.5 rounded-full bg-[#00D084] mt-2" />
+          <span className="text-[#F5F5F5]">FORM</span>
+          <span className="text-[#00e5a0]">AI</span>
+          <span className="text-[#00e5a0]">.</span>
         </a>
 
-        <div className="hidden md:flex items-center gap-8">
+        <div className="hidden md:flex items-center justify-center gap-8">
           {links.map((l) => (
             <a
               key={l.href}
               href={l.href}
-              className="text-sm text-[#B0B0B0] hover:text-[#F5F5F5] transition-colors"
+              className="text-sm font-medium text-[#B0B0B0] hover:text-[#F5F5F5] transition-colors"
             >
               {l.label}
             </a>
           ))}
         </div>
 
-        <div className="hidden md:flex items-center gap-3">
-          <button className="text-sm text-[#B0B0B0] hover:text-[#F5F5F5] px-4 py-2 transition-colors">
-            Log in
-          </button>
-          <button className="text-sm font-medium bg-[#00D084] text-[#0D0D0D] px-4 py-2 rounded-full hover:bg-[#00D084]/90 transition-all hover:shadow-[0_0_20px_rgba(0,208,132,0.4)]">
-            Get Started
+        <div className="justify-self-end flex items-center gap-4">
+          <div className="hidden md:flex items-center gap-4">
+            <Link
+              to="/auth/login"
+              className="text-sm font-medium text-[#B0B0B0] hover:text-[#F5F5F5] px-2 transition-colors"
+            >
+              Log In
+            </Link>
+            <Link
+              to="/auth/signup"
+              className="text-sm font-bold bg-[#00e5a0] text-black px-5 py-2.5 rounded-[8px] hover:bg-[#00e5a0]/90 transition-colors"
+            >
+              Try FORMAI
+            </Link>
+          </div>
+
+          <button
+            aria-label="Toggle menu"
+            className="md:hidden text-[#F5F5F5] p-2"
+            onClick={() => setOpen(!open)}
+          >
+            {open ? <X size={22} /> : <Menu size={22} />}
           </button>
         </div>
-
-        <button
-          aria-label="Toggle menu"
-          className="md:hidden text-[#F5F5F5] p-2"
-          onClick={() => setOpen(!open)}
-        >
-          {open ? <X size={22} /> : <Menu size={22} />}
-        </button>
       </div>
 
       <AnimatePresence>
@@ -71,23 +109,40 @@ export default function Navbar() {
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            className="md:hidden overflow-hidden bg-[#0D0D0D] border-b border-[#2A2A2A]"
+            className="md:hidden overflow-hidden bg-[#050505] border-b border-[#2A2A2A]"
           >
             <div className="px-4 py-4 flex flex-col gap-3">
-              {links.map((l) => (
-                <a
-                  key={l.href}
-                  href={l.href}
-                  onClick={() => setOpen(false)}
-                  className="text-[#B0B0B0] hover:text-[#F5F5F5] py-2"
-                >
-                  {l.label}
-                </a>
-              ))}
-              <button className="text-left text-[#B0B0B0] py-2">Log in</button>
-              <button className="bg-[#00D084] text-[#0D0D0D] font-medium py-2.5 rounded-full mt-2">
-                Get Started
-              </button>
+              {links.map((l) => {
+                const isActive = active === l.href.slice(1);
+                return (
+                  <a
+                    key={l.href}
+                    href={l.href}
+                    onClick={() => setOpen(false)}
+                    className={`py-2 transition-colors ${
+                      isActive
+                        ? "text-[#00e5a0] font-medium"
+                        : "text-[#B0B0B0] hover:text-[#F5F5F5]"
+                    }`}
+                  >
+                    {l.label}
+                  </a>
+                );
+              })}
+              <Link
+                to="/auth/login"
+                onClick={() => setOpen(false)}
+                className="text-left text-[#B0B0B0] hover:text-[#F5F5F5] py-2 transition-colors"
+              >
+                Log In
+              </Link>
+              <Link
+                to="/auth/signup"
+                onClick={() => setOpen(false)}
+                className="bg-[#00e5a0] text-black font-bold text-center py-2.5 rounded-[8px] mt-2 hover:bg-[#00e5a0]/90 transition-colors"
+              >
+                Try FORMAI
+              </Link>
             </div>
           </motion.div>
         )}

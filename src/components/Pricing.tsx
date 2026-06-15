@@ -2,142 +2,174 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { Check } from "lucide-react";
 
-const plans = [
-  {
-    name: "Free",
-    monthly: 0,
-    yearly: 0,
-    features: ["5 workouts/month", "Basic rep counting", "Posture alerts", "7-day history"],
-    cta: "Get Started",
-    style: "outline" as const,
-  },
-  {
-    name: "Pro",
-    monthly: 12.99,
-    yearly: 10.39,
-    features: [
-      "Unlimited workouts",
-      "Advanced analytics",
-      "AI personalized plans",
-      "1-year history",
-      "Priority support",
-    ],
-    cta: "Start Free Trial",
-    style: "popular" as const,
-  },
-  {
-    name: "Elite",
-    monthly: 24.99,
-    yearly: 19.99,
-    features: [
-      "Everything in Pro",
-      "Live AI coaching",
-      "Biomechanical analysis",
-      "Nutrition tracking",
-      "1-on-1 support",
-    ],
-    cta: "Go Elite",
-    style: "elite" as const,
-  },
+const freeFeatures = ["5 AI workouts/month", "Basic rep counting", "Posture alerts", "3-day history"];
+
+const proFeatures = [
+  "Unlimited workouts",
+  "Advanced analytics",
+  "AI personalized plans",
+  "Personal records",
+  "Full AI insights",
+  "Priority support",
 ];
+
+const eliteFeatures = [
+  "Everything in Pro",
+  "Nutrition tracking",
+  "Biomechanical analysis",
+  "Team support",
+  "API access",
+];
+
+function CheckItem({ label }: { label: string }) {
+  return (
+    <li className="mb-[10px] flex items-center gap-[10px] text-[13px] text-[#8a9199]">
+      <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full border border-[#00e5a0]/[0.22] bg-[#00e5a0]/[0.08]">
+        <Check size={9} strokeWidth={3.5} className="text-[#00e5a0]" />
+      </span>
+      <span>{label}</span>
+    </li>
+  );
+}
+
+function Price({ dollars, suffix }: { dollars: string; suffix: string }) {
+  return (
+    <div className="flex items-start gap-0">
+      <sup className="mt-[10px] inline-block text-[20px] text-[#f0f2f6]">$</sup>
+      <span className="font-['Space_Grotesk'] text-[52px] font-extrabold leading-none tracking-[-3px] text-[#f0f2f6]">
+        {dollars}
+      </span>
+      <sub className="mb-[6px] self-end text-sm font-normal text-[#52585f]">{suffix}</sub>
+    </div>
+  );
+}
 
 export default function Pricing() {
   const [yearly, setYearly] = useState(false);
 
   return (
-    <section id="pricing" className="py-24 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-7xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, ease: "easeOut" }}
-          className="text-center max-w-2xl mx-auto mb-12"
-        >
-          <h2 className="text-4xl md:text-5xl font-bold text-[#F5F5F5] tracking-tight">
-            Simple, Transparent Pricing
-          </h2>
-        </motion.div>
-
-        <div className="flex items-center justify-center gap-4 mb-12">
-          <span className={`text-sm ${!yearly ? "text-[#F5F5F5]" : "text-[#B0B0B0]"}`}>
-            Monthly
+    <section
+      id="pricing"
+      className="bg-[#08090a] py-[110px] px-[6%] scroll-mt-20 max-[480px]:py-12 max-[480px]:px-[4%]"
+    >
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.5, ease: "easeOut" }}
+        className="mx-auto mb-[60px] max-w-2xl text-center"
+      >
+        <div className="mb-[14px] flex items-center justify-center gap-2">
+          <span className="h-[2px] w-5 bg-[#00e5a0]" />
+          <span className="text-[11px] font-bold uppercase tracking-[1.4px] text-[#00e5a0]">
+            Pricing
           </span>
+        </div>
+        <h2 className="mb-[14px] font-['Space_Grotesk'] text-[clamp(28px,3.5vw,46px)] font-extrabold leading-[1.06] tracking-[-2px] text-[#F5F5F5]">
+          Simple, transparent pricing
+        </h2>
+        <p className="text-[17px] leading-[1.7] text-[#8a9199]">
+          Start free. Upgrade when you're ready.
+        </p>
+
+        <div className="mt-6 flex items-center justify-center gap-3">
+          <span className="text-sm text-[#8a9199]">Monthly</span>
           <button
             role="switch"
             aria-checked={yearly}
             aria-label="Toggle yearly billing"
             onClick={() => setYearly(!yearly)}
-            className={`relative w-12 h-6 rounded-full transition-colors ${yearly ? "bg-[#00D084]" : "bg-[#2A2A2A]"}`}
+            className={`relative h-6 w-11 rounded-full border border-white/[0.13] transition-colors duration-300 ${
+              yearly ? "bg-[#00e5a0]" : "bg-[#202124]"
+            }`}
           >
-            <span
-              className={`absolute top-0.5 left-0.5 w-5 h-5 rounded-full bg-[#F5F5F5] transition-transform ${yearly ? "translate-x-6" : ""}`}
+            <div
+              className={`absolute top-[3px] left-[3px] h-4 w-4 rounded-full bg-white transition-transform duration-[250ms] ${
+                yearly ? "translate-x-5" : ""
+              }`}
             />
           </button>
-          <span className={`text-sm ${yearly ? "text-[#F5F5F5]" : "text-[#B0B0B0]"}`}>Yearly</span>
-          {yearly && (
-            <span className="text-xs px-2 py-0.5 rounded-full bg-[#00D084]/15 text-[#00D084] border border-[#00D084]/30 font-medium">
-              Save 20%
-            </span>
+          <span className="text-sm text-[#8a9199]">Yearly</span>
+          <span className="rounded-full bg-[#00e5a0]/[0.12] px-[10px] py-[3px] text-[11px] font-bold text-[#00e5a0]">
+            Save 30%
+          </span>
+        </div>
+      </motion.div>
+
+      <div className="mx-auto grid max-w-[420px] grid-cols-1 gap-5 md:max-w-none md:grid-cols-3 md:mx-0">
+        {/* FREE */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5, ease: "easeOut" }}
+          className="rounded-[20px] border border-white/[0.07] bg-[#1a1b1d] p-8"
+        >
+          <div className="mb-4 text-[11px] uppercase tracking-[0.8px] text-[#52585f]">Free</div>
+          <Price dollars="0" suffix="/mo" />
+          <p className="mb-6 min-h-10 text-[13px] text-[#52585f]">Perfect for getting started</p>
+          <button className="mb-6 w-full rounded-[10px] border border-white/[0.13] bg-transparent py-3 text-sm font-bold text-[#f0f2f6]">
+            Get Started
+          </button>
+          <ul>
+            {freeFeatures.map((f) => (
+              <CheckItem key={f} label={f} />
+            ))}
+          </ul>
+        </motion.div>
+
+        {/* PRO */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5, delay: 0.1, ease: "easeOut" }}
+          className="order-first md:order-none relative rounded-[20px] border border-[#00e5a0]/[0.35] bg-gradient-to-br from-[#071510] to-[#040d08] p-8"
+        >
+          <span className="absolute -top-[13px] left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-[#00e5a0] px-4 py-1 text-[10px] font-extrabold tracking-[0.5px] text-[#03100a]">
+            Most Popular
+          </span>
+          <div className="mb-4 text-[11px] uppercase tracking-[0.8px] text-[#52585f]">Pro</div>
+          {yearly ? <Price dollars="8" suffix=".99/mo" /> : <Price dollars="12" suffix=".99/mo" />}
+          <p className="mb-6 min-h-10 text-[13px] text-[#52585f]">
+            Everything you need to train seriously
+          </p>
+          <button className="mb-6 w-full rounded-[10px] bg-[#00e5a0] py-3 text-sm font-extrabold text-[#03100a]">
+            Analyse My Form Free
+          </button>
+          <ul>
+            {proFeatures.map((f) => (
+              <CheckItem key={f} label={f} />
+            ))}
+          </ul>
+        </motion.div>
+
+        {/* ELITE */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5, delay: 0.2, ease: "easeOut" }}
+          className="rounded-[20px] border border-white/[0.07] bg-[#1a1b1d] p-8"
+        >
+          <div className="mb-4 text-[11px] uppercase tracking-[0.8px] text-[#52585f]">Elite</div>
+          {yearly ? (
+            <Price dollars="17" suffix=".49/mo" />
+          ) : (
+            <Price dollars="24" suffix=".99/mo" />
           )}
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 max-w-5xl mx-auto">
-          {plans.map((p, i) => {
-            const price = yearly ? p.yearly : p.monthly;
-            const isPopular = p.style === "popular";
-            const isElite = p.style === "elite";
-            return (
-              <motion.div
-                key={p.name}
-                initial={{ opacity: 0, y: 40 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: i * 0.1, ease: "easeOut" }}
-                className={`relative rounded-2xl p-7 border transition-all ${
-                  isPopular
-                    ? "bg-[#1E1E1E] border-[#00D084] shadow-[0_0_40px_rgba(0,208,132,0.2)] md:-translate-y-2"
-                    : isElite
-                      ? "bg-[#0D1F14] border-[#00D084]"
-                      : "bg-[#1E1E1E] border-[#2A2A2A]"
-                }`}
-              >
-                {isPopular && (
-                  <span className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-[#00D084] text-[#0D0D0D] text-xs font-bold">
-                    Most Popular
-                  </span>
-                )}
-                <h3 className="text-lg font-semibold text-[#F5F5F5]">{p.name}</h3>
-                <div className="mt-4 flex items-baseline gap-1">
-                  <span className="text-4xl font-bold text-[#F5F5F5]">${price}</span>
-                  <span className="text-sm text-[#B0B0B0]">/month</span>
-                </div>
-                {yearly && p.monthly > 0 && (
-                  <div className="mt-1 text-xs text-[#B0B0B0]">billed annually</div>
-                )}
-
-                <ul className="mt-6 space-y-3">
-                  {p.features.map((f) => (
-                    <li key={f} className="flex items-start gap-2 text-sm text-[#B0B0B0]">
-                      <Check size={16} className="text-[#00D084] mt-0.5 flex-shrink-0" />
-                      <span>{f}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                <button
-                  className={`mt-8 w-full py-3 rounded-full text-sm font-semibold transition-all ${
-                    p.style === "outline"
-                      ? "border border-[#2A2A2A] text-[#F5F5F5] hover:border-[#F5F5F5]/40"
-                      : "bg-[#00D084] text-[#0D0D0D] hover:bg-[#00D084]/90 hover:shadow-[0_0_20px_rgba(0,208,132,0.4)]"
-                  }`}
-                >
-                  {p.cta}
-                </button>
-              </motion.div>
-            );
-          })}
-        </div>
+          <p className="mb-6 min-h-10 text-[13px] text-[#52585f]">
+            For coaches and serious athletes
+          </p>
+          <button className="mb-6 w-full rounded-[10px] border border-white/[0.13] bg-transparent py-3 text-sm font-bold text-[#f0f2f6]">
+            Go Elite
+          </button>
+          <ul>
+            {eliteFeatures.map((f) => (
+              <CheckItem key={f} label={f} />
+            ))}
+          </ul>
+        </motion.div>
       </div>
     </section>
   );

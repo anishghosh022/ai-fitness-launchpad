@@ -13,12 +13,18 @@ import type { ExerciseType, NormalizedLandmarkList } from "./types";
 // ── Landmark indices ──────────────────────────────────────────────────────────
 
 const LM = {
-  L_SHOULDER: 11, R_SHOULDER: 12,
-  L_ELBOW:    13, R_ELBOW:    14,
-  L_WRIST:    15, R_WRIST:    16,
-  L_HIP:      23, R_HIP:      24,
-  L_KNEE:     25, R_KNEE:     26,
-  L_ANKLE:    27, R_ANKLE:    28,
+  L_SHOULDER: 11,
+  R_SHOULDER: 12,
+  L_ELBOW: 13,
+  R_ELBOW: 14,
+  L_WRIST: 15,
+  R_WRIST: 16,
+  L_HIP: 23,
+  R_HIP: 24,
+  L_KNEE: 25,
+  R_KNEE: 26,
+  L_ANKLE: 27,
+  R_ANKLE: 28,
 } as const;
 
 // ── Gate constants ────────────────────────────────────────────────────────────
@@ -35,9 +41,9 @@ const UNSTABLE_FRAMES_TO_DEACTIVATE = 40;
 /** hipY − shoulderY required for "upright" classification. */
 const UPRIGHT_MIN = 0.11;
 /** Full upright score reached at this offset. */
-const UPRIGHT_FULL = 0.20;
+const UPRIGHT_FULL = 0.2;
 /** hipY − shoulderY maximum for "prone" classification. */
-const PRONE_MAX = 0.10;
+const PRONE_MAX = 0.1;
 /** Full prone score at zero or negative offset. */
 const PRONE_FULL = 0.04;
 
@@ -68,14 +74,14 @@ function verticalOffset(lm: NormalizedLandmarkList): number | null {
 
   // Use average of both sides when both are reasonably visible
   const sY =
-    sVis > 0.50 && v(lm, LM.L_SHOULDER) > 0.40 && v(lm, LM.R_SHOULDER) > 0.40
+    sVis > 0.5 && v(lm, LM.L_SHOULDER) > 0.4 && v(lm, LM.R_SHOULDER) > 0.4
       ? (lm[LM.L_SHOULDER].y + lm[LM.R_SHOULDER].y) / 2
       : v(lm, LM.L_SHOULDER) >= v(lm, LM.R_SHOULDER)
         ? lm[LM.L_SHOULDER].y
         : lm[LM.R_SHOULDER].y;
 
   const hY =
-    hVis > 0.50 && v(lm, LM.L_HIP) > 0.40 && v(lm, LM.R_HIP) > 0.40
+    hVis > 0.5 && v(lm, LM.L_HIP) > 0.4 && v(lm, LM.R_HIP) > 0.4
       ? (lm[LM.L_HIP].y + lm[LM.R_HIP].y) / 2
       : v(lm, LM.L_HIP) >= v(lm, LM.R_HIP)
         ? lm[LM.L_HIP].y
@@ -102,7 +108,7 @@ function proneScore(lm: NormalizedLandmarkList): number {
   if (sVis < 0.28 || hVis < 0.28) return sVis > 0.25 ? 0.35 : 0;
 
   const offset = verticalOffset(lm);
-  if (offset === null) return 0.30;
+  if (offset === null) return 0.3;
   // 1.0 at offset ≤ PRONE_FULL, 0 at offset ≥ PRONE_MAX + some headroom
   return Math.max(0, Math.min(1, (PRONE_MAX - offset) / (PRONE_MAX - PRONE_FULL)));
 }
@@ -112,11 +118,25 @@ function proneScore(lm: NormalizedLandmarkList): number {
 
 const LOWER_BODY = [LM.L_HIP, LM.R_HIP, LM.L_KNEE, LM.R_KNEE] as const;
 const UPPER_BODY = [LM.L_SHOULDER, LM.R_SHOULDER, LM.L_ELBOW, LM.R_ELBOW] as const;
-const FULL_ARMS  = [LM.L_SHOULDER, LM.R_SHOULDER, LM.L_ELBOW, LM.R_ELBOW, LM.L_WRIST, LM.R_WRIST] as const;
-const FULL_BODY  = [LM.L_SHOULDER, LM.R_SHOULDER, LM.L_HIP, LM.R_HIP, LM.L_ANKLE, LM.R_ANKLE] as const;
+const FULL_ARMS = [
+  LM.L_SHOULDER,
+  LM.R_SHOULDER,
+  LM.L_ELBOW,
+  LM.R_ELBOW,
+  LM.L_WRIST,
+  LM.R_WRIST,
+] as const;
+const FULL_BODY = [
+  LM.L_SHOULDER,
+  LM.R_SHOULDER,
+  LM.L_HIP,
+  LM.R_HIP,
+  LM.L_ANKLE,
+  LM.R_ANKLE,
+] as const;
 
 function squatConf(lm: NormalizedLandmarkList): number {
-  return uprightScore(lm) * Math.min(1, avgVis(lm, LOWER_BODY) / 0.50);
+  return uprightScore(lm) * Math.min(1, avgVis(lm, LOWER_BODY) / 0.5);
 }
 
 function pushupConf(lm: NormalizedLandmarkList): number {
@@ -152,10 +172,8 @@ function situpConf(lm: NormalizedLandmarkList): number {
   const offset = verticalOffset(lm);
   // Smoothly gate out if person is standing fully (offset > 0.22)
   const postureFit =
-    offset === null ? 1.0
-    : offset <= 0.22 ? 1.0
-    : Math.max(0, 1 - (offset - 0.22) / 0.10);
-  return Math.min(1, hVis / 0.50) * postureFit;
+    offset === null ? 1.0 : offset <= 0.22 ? 1.0 : Math.max(0, 1 - (offset - 0.22) / 0.1);
+  return Math.min(1, hVis / 0.5) * postureFit;
 }
 
 function shoulderPressConf(lm: NormalizedLandmarkList): number {
@@ -179,32 +197,54 @@ export function computeExerciseConfidence(
   lm: NormalizedLandmarkList,
 ): number {
   switch (exercise) {
-    case "squats":            return squatConf(lm);
-    case "pushups":           return pushupConf(lm);
-    case "lunges":            return lungeConf(lm);
-    case "jumping-jacks":     return jumpingJackConf(lm);
-    case "plank":             return plankConf(lm);
-    case "mountain-climbers": return mountainClimberConf(lm);
-    case "situps":            return situpConf(lm);
-    case "shoulder-press":    return shoulderPressConf(lm);
-    case "bicep-curl":        return bicepCurlConf(lm);
-    case "burpees":           return burpeeConf(lm);
+    case "squats":
+      return squatConf(lm);
+    case "pushups":
+      return pushupConf(lm);
+    case "lunges":
+      return lungeConf(lm);
+    case "jumping-jacks":
+      return jumpingJackConf(lm);
+    case "plank":
+      return plankConf(lm);
+    case "mountain-climbers":
+      return mountainClimberConf(lm);
+    case "situps":
+      return situpConf(lm);
+    case "shoulder-press":
+      return shoulderPressConf(lm);
+    case "bicep-curl":
+      return bicepCurlConf(lm);
+    case "burpees":
+      return burpeeConf(lm);
   }
 }
 
 // ── Guidance messages ─────────────────────────────────────────────────────────
 
 const GUIDANCE: Record<ExerciseType, { notReady: string; aligning: string }> = {
-  "squats":            { notReady: "Stand upright facing the camera", aligning: "Almost ready…" },
-  "pushups":           { notReady: "Get into push-up position (camera to your side)", aligning: "Detecting push-up position…" },
-  "lunges":            { notReady: "Stand upright with full body in frame", aligning: "Almost ready…" },
-  "jumping-jacks":     { notReady: "Stand upright with arms at your sides", aligning: "Almost ready…" },
-  "plank":             { notReady: "Get into plank position (camera to your side)", aligning: "Detecting plank position…" },
-  "mountain-climbers": { notReady: "Get into mountain climber starting position", aligning: "Detecting position…" },
-  "situps":            { notReady: "Lie down with knees bent, camera overhead", aligning: "Almost ready…" },
-  "shoulder-press":    { notReady: "Stand upright with shoulders in frame", aligning: "Almost ready…" },
-  "bicep-curl":        { notReady: "Stand upright with full arms visible", aligning: "Almost ready…" },
-  "burpees":           { notReady: "Stand upright in frame to begin", aligning: "Almost ready…" },
+  squats: { notReady: "Stand upright facing the camera", aligning: "Almost ready…" },
+  pushups: {
+    notReady: "Get into push-up position (camera to your side)",
+    aligning: "Detecting push-up position…",
+  },
+  lunges: { notReady: "Stand upright with full body in frame", aligning: "Almost ready…" },
+  "jumping-jacks": { notReady: "Stand upright with arms at your sides", aligning: "Almost ready…" },
+  plank: {
+    notReady: "Get into plank position (camera to your side)",
+    aligning: "Detecting plank position…",
+  },
+  "mountain-climbers": {
+    notReady: "Get into mountain climber starting position",
+    aligning: "Detecting position…",
+  },
+  situps: { notReady: "Lie down with knees bent, camera overhead", aligning: "Almost ready…" },
+  "shoulder-press": {
+    notReady: "Stand upright with shoulders in frame",
+    aligning: "Almost ready…",
+  },
+  "bicep-curl": { notReady: "Stand upright with full arms visible", aligning: "Almost ready…" },
+  burpees: { notReady: "Stand upright in frame to begin", aligning: "Almost ready…" },
 };
 
 // ── ActivationGate ────────────────────────────────────────────────────────────

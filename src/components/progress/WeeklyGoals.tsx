@@ -106,14 +106,8 @@ export default function WeeklyGoals({ weeklyGoals, stats, isLoading }: Props) {
     : 0;
   const overallPct = Math.min(Math.round((workoutPct + caloriePct + minutesPct) / 3), 100);
 
-  const caloriesRemaining = Math.max(
-    weeklyGoals.caloriesKcal - (stats?.weeklyCalories ?? 0),
-    0,
-  );
-  const minutesRemaining = Math.max(
-    weeklyGoals.activeMinutes - (stats?.weeklyMinutes ?? 0),
-    0,
-  );
+  const caloriesRemaining = Math.max(weeklyGoals.caloriesKcal - (stats?.weeklyCalories ?? 0), 0);
+  const minutesRemaining = Math.max(weeklyGoals.activeMinutes - (stats?.weeklyMinutes ?? 0), 0);
 
   const goals: GoalRowProps[] = [
     {
@@ -173,7 +167,9 @@ export default function WeeklyGoals({ weeklyGoals, stats, isLoading }: Props) {
           </div>
           <p className="mt-1 text-xs text-[#B0B0B0]">{weekRange}</p>
         </div>
-        <span className={`shrink-0 text-xs font-semibold px-2.5 py-1 rounded-full border ${badgeClass}`}>
+        <span
+          className={`shrink-0 text-xs font-semibold px-2.5 py-1 rounded-full border ${badgeClass}`}
+        >
           {weeklyGoals.label}
         </span>
       </div>

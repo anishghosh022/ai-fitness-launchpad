@@ -193,7 +193,14 @@ function RoutineCard({ routine }: { routine: GeneratedRoutine }) {
             asChild
             className="h-10 bg-[#00D084] text-[#0D0D0D] hover:bg-[#00D084]/90 font-semibold shadow-[0_0_24px_-8px_#00D084] flex-1 sm:flex-none"
           >
-            <Link to="/ai-workout" search={{ exercise: routine.exercises[0]?.exerciseId, queue: undefined, routineName: undefined }}>
+            <Link
+              to="/ai-workout"
+              search={{
+                exercise: routine.exercises[0]?.exerciseId,
+                queue: undefined,
+                routineName: undefined,
+              }}
+            >
               <Play className="h-4 w-4" />
               Start Routine
               <ChevronRight className="h-3.5 w-3.5 ml-0.5 opacity-70" />

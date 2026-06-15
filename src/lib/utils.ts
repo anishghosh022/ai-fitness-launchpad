@@ -19,9 +19,7 @@ export function formatWorkoutDate(iso: string | null | undefined, showTime = fal
   todayMidnight.setHours(0, 0, 0, 0);
   const workoutMidnight = new Date(d);
   workoutMidnight.setHours(0, 0, 0, 0);
-  const diffDays = Math.round(
-    (todayMidnight.getTime() - workoutMidnight.getTime()) / 86_400_000,
-  );
+  const diffDays = Math.round((todayMidnight.getTime() - workoutMidnight.getTime()) / 86_400_000);
 
   const timeStr = showTime
     ? d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", hour12: true })

@@ -265,7 +265,10 @@ function Hero() {
             asChild
             className="h-12 px-6 bg-[#00D084] text-[#0D0D0D] hover:bg-[#00D084]/90 font-semibold shadow-[0_0_32px_-8px_#00D084]"
           >
-            <Link to="/ai-workout" search={{ exercise: undefined, queue: undefined, routineName: undefined }}>
+            <Link
+              to="/ai-workout"
+              search={{ exercise: undefined, queue: undefined, routineName: undefined }}
+            >
               <Play className="h-4 w-4" /> Start AI Workout
             </Link>
           </Button>
@@ -775,17 +778,18 @@ function TimerWidget() {
   const displayCalories = isRoutineMode ? totalCalories + caloriesBurned : caloriesBurned;
 
   // Subtitle line below "Session Timer"
-  const subtitle = isActive && exerciseLabel
-    ? isRoutineMode
-      ? `${exerciseLabel} · Ex. ${currentExerciseIndex + 1}/${totalExerciseCount}`
-      : exerciseLabel
-    : isPaused && exerciseLabel
+  const subtitle =
+    isActive && exerciseLabel
       ? isRoutineMode
-        ? `${exerciseLabel} — paused · Ex. ${currentExerciseIndex + 1}/${totalExerciseCount}`
-        : `${exerciseLabel} — paused`
-      : isCompleted
-        ? "Session saved to history"
-        : "Start a workout to begin tracking";
+        ? `${exerciseLabel} · Ex. ${currentExerciseIndex + 1}/${totalExerciseCount}`
+        : exerciseLabel
+      : isPaused && exerciseLabel
+        ? isRoutineMode
+          ? `${exerciseLabel} — paused · Ex. ${currentExerciseIndex + 1}/${totalExerciseCount}`
+          : `${exerciseLabel} — paused`
+        : isCompleted
+          ? "Session saved to history"
+          : "Start a workout to begin tracking";
 
   return (
     <section
@@ -859,7 +863,9 @@ function TimerWidget() {
           {isRoutineMode && (isActive || isPaused) && (
             <div className="mt-3 w-full">
               <div className="flex justify-between text-[10px] text-[#B0B0B0] mb-1">
-                <span>{completedExercises.length} of {totalExerciseCount} exercises done</span>
+                <span>
+                  {completedExercises.length} of {totalExerciseCount} exercises done
+                </span>
                 <span>{routineProgressPct}%</span>
               </div>
               <div className="h-1 bg-[#2A2A2A] rounded-full overflow-hidden">

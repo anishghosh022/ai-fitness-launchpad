@@ -111,15 +111,16 @@ function _persistToStorage(): void {
   if (_state.status === "idle" || _state.status === "completed") {
     try {
       sessionStorage.removeItem(STORAGE_KEY);
-    } catch {}
+    } catch {
+      // ignore storage errors
+    }
     return;
   }
   try {
-    sessionStorage.setItem(
-      STORAGE_KEY,
-      JSON.stringify({ ..._state, _persistedAt: Date.now() }),
-    );
-  } catch {}
+    sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ ..._state, _persistedAt: Date.now() }));
+  } catch {
+    // ignore storage errors
+  }
 }
 
 function _loadFromStorage(): void {
@@ -145,7 +146,9 @@ function _loadFromStorage(): void {
   } catch {
     try {
       sessionStorage.removeItem(STORAGE_KEY);
-    } catch {}
+    } catch {
+      // ignore storage errors
+    }
   }
 }
 

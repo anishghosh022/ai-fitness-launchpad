@@ -370,11 +370,7 @@ function WorkoutEngine() {
     const topFeedback = feedback.find((f) => f.severity === "error") ?? feedback[0];
     if (topFeedback.message === lastVoicedFeedbackRef.current) return;
     lastVoicedFeedbackRef.current = topFeedback.message;
-    voiceCoach.speak(
-      topFeedback.message,
-      topFeedback.severity === "error" ? 1 : 2,
-      "critical",
-    );
+    voiceCoach.speak(topFeedback.message, topFeedback.severity === "error" ? 1 : 2, "critical");
   }, [feedback, status, isExerciseReady]);
 
   // ── Handlers ──────────────────────────────────────────────────────────────
@@ -931,7 +927,10 @@ function WorkoutEngine() {
         <div className="flex gap-4 flex-wrap justify-center">
           {status === "idle" && !isCountingDown && (
             <button
-              onClick={() => { voiceCoach.prime(); setIsCountingDown(true); }}
+              onClick={() => {
+                voiceCoach.prime();
+                setIsCountingDown(true);
+              }}
               disabled={isModelLoading}
               className="px-8 py-3 rounded-full bg-[#00D084] text-black font-bold text-lg hover:bg-[#00B870] hover:scale-105 active:scale-95 transition-all duration-200 shadow-[0_0_30px_-8px_#00D084] disabled:opacity-50 disabled:cursor-not-allowed disabled:shadow-none disabled:scale-100"
             >
@@ -1089,13 +1088,7 @@ const COUNTDOWN_SEQUENCE: Array<{ phase: CountdownPhase; duration: number }> = [
 ];
 const COUNTDOWN_PHASES: CountdownPhase[] = ["ready", 3, 2, 1, "go"];
 
-function CountdownOverlay({
-  onComplete,
-  onGo,
-}: {
-  onComplete: () => void;
-  onGo?: () => void;
-}) {
+function CountdownOverlay({ onComplete, onGo }: { onComplete: () => void; onGo?: () => void }) {
   const [phase, setPhase] = useState<CountdownPhase>("ready");
   const [animKey, setAnimKey] = useState(0);
 
@@ -1223,13 +1216,7 @@ function CountdownOverlay({
 }
 
 // ── AIStatusBar ───────────────────────────────────────────────────────────────
-function AIStatusBar({
-  isMuted,
-  onToggleMute,
-}: {
-  isMuted: boolean;
-  onToggleMute: () => void;
-}) {
+function AIStatusBar({ isMuted, onToggleMute }: { isMuted: boolean; onToggleMute: () => void }) {
   return (
     <div
       className="flex items-center gap-2 mb-3"
@@ -1240,9 +1227,7 @@ function AIStatusBar({
         <div
           className="w-1.5 h-1.5 rounded-full bg-[#00D084]"
           style={
-            isMuted
-              ? { opacity: 0.4 }
-              : { animation: "formai-dot-pulse 1.4s ease-in-out infinite" }
+            isMuted ? { opacity: 0.4 } : { animation: "formai-dot-pulse 1.4s ease-in-out infinite" }
           }
         />
         AI Coach {isMuted ? "Muted" : "Active"}

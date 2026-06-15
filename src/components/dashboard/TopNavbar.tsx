@@ -1,5 +1,4 @@
-import { Search, Bell, LogOut } from "lucide-react";
-import { Input } from "@/components/ui/input";
+import { Bell, LogOut } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
   DropdownMenu,
@@ -10,6 +9,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { useAuth } from "@/lib/auth/AuthProvider";
+import SearchBar from "./SearchBar";
 
 function getInitials(name: string | null | undefined): string {
   if (!name) return "?";
@@ -31,24 +31,14 @@ export default function TopNavbar() {
   return (
     <header className="sticky top-0 z-30 border-b border-[#2A2A2A]/50 bg-[#1A1A1A]/80 backdrop-blur-xl">
       <div className="flex items-center gap-4 px-4 md:px-8 py-4">
-        <div className="flex-1 max-w-md ml-12 md:ml-0">
-          <div className="relative">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#B0B0B0]" />
-            <Input
-              type="search"
-              placeholder="Search workouts, insights..."
-              aria-label="Search"
-              className="pl-9 bg-[#0D0D0D] border-[#2A2A2A] text-[#F5F5F5] placeholder:text-[#B0B0B0]/60 focus-visible:ring-[#00D084]/40"
-            />
-          </div>
-        </div>
+        <SearchBar />
 
-        <div className="hidden lg:block text-sm text-[#B0B0B0]">
+        <div className="hidden lg:block text-sm text-[#B0B0B0] shrink-0">
           Welcome back,{" "}
           <span className="text-[#F5F5F5] font-medium">{displayName.split(" ")[0]}</span>
         </div>
 
-        <div className="flex items-center gap-3 ml-auto">
+        <div className="flex items-center gap-3 ml-auto shrink-0">
           <button
             aria-label="Notifications"
             className="relative rounded-lg p-2 text-[#B0B0B0] hover:text-[#F5F5F5] hover:bg-white/5 transition"

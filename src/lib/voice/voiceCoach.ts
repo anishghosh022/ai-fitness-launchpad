@@ -34,8 +34,7 @@ class VoiceCoachService {
   private categoryLastAt = new Map<string, number>();
 
   constructor() {
-    this.supported =
-      typeof window !== "undefined" && "speechSynthesis" in window;
+    this.supported = typeof window !== "undefined" && "speechSynthesis" in window;
     if (this.supported) {
       // Trigger async voice list loading (Chrome requires this call)
       window.speechSynthesis.getVoices();
@@ -81,11 +80,7 @@ class VoiceCoachService {
    * Same text is silenced for TEXT_COOLDOWN_MS after it last played.
    * Category cooldown provides coarser rate-limiting (e.g., no two form corrections within 6 s).
    */
-  speak(
-    text: string,
-    priority: VoicePriority = 4,
-    category: VoiceCategory = "encouragement",
-  ) {
+  speak(text: string, priority: VoicePriority = 4, category: VoiceCategory = "encouragement") {
     if (!this.supported || this.muted) return;
 
     const now = Date.now();
@@ -138,10 +133,7 @@ class VoiceCoachService {
         (v.name.includes("Neural") || v.name.includes("Premium")),
       (v) => v.lang === "en-US" && v.name.includes("Google"),
       (v) => v.lang.startsWith("en") && v.name.includes("Google"),
-      (v) =>
-        v.lang === "en-US" &&
-        v.name.includes("Microsoft") &&
-        v.name.includes("Neural"),
+      (v) => v.lang === "en-US" && v.name.includes("Microsoft") && v.name.includes("Neural"),
       (v) => v.lang === "en-US",
       (v) => v.lang.startsWith("en"),
     ];
