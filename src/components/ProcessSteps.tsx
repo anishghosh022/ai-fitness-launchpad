@@ -24,7 +24,7 @@ const steps = [
 
 export default function ProcessSteps() {
   return (
-    <section className="bg-[#141516] py-[110px] px-[6%] max-[480px]:py-12 max-[480px]:px-[4%]">
+    <section id="how-it-works" className="bg-[#141516] py-[110px] px-[6%] scroll-mt-20 max-[480px]:py-12 max-[480px]:px-[4%]">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -54,12 +54,12 @@ export default function ProcessSteps() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: i * 0.1, ease: "easeOut" }}
-            className="bg-[#1a1b1d] px-8 py-10 max-[480px]:px-5 max-[480px]:py-6"
+            className="group bg-[#1a1b1d] px-8 py-10 max-[480px]:px-5 max-[480px]:py-6 transition-[background-color,box-shadow] duration-[250ms] hover:bg-[#202124] hover:shadow-[inset_0_0_0_1px_rgba(0,229,160,0.2)]"
           >
             <div className="font-['Space_Grotesk'] font-extrabold text-[64px] text-white/[0.04] leading-none tracking-[-4px] mb-[-8px]">
               {step.number}
             </div>
-            <div className="relative z-[1] w-[52px] h-[52px] rounded-[14px] bg-[#00e5a0]/[0.08] border border-[#00e5a0]/[0.22] flex items-center justify-center mb-5">
+            <div className="relative z-[1] w-[52px] h-[52px] rounded-[14px] bg-[#00e5a0]/[0.08] border border-[#00e5a0]/[0.22] flex items-center justify-center mb-5 transition-transform duration-[250ms] group-hover:scale-[1.08]">
               <step.icon size={24} strokeWidth={1.8} className="text-[#00e5a0]" />
             </div>
             <h3 className="font-['Space_Grotesk'] font-bold text-[18px] tracking-[-0.4px] mb-3 text-[#f0f2f6]">

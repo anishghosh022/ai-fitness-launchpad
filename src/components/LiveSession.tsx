@@ -10,7 +10,7 @@ const bullets = [
 
 export default function LiveSession() {
   return (
-    <section className="py-24 md:py-32 px-4 sm:px-6 lg:px-8 scroll-mt-20 overflow-hidden">
+    <section id="live-session" className="py-24 md:py-32 px-4 sm:px-6 lg:px-8 scroll-mt-20 overflow-hidden">
       <div className="max-w-7xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
           {/* Text */}
@@ -66,7 +66,7 @@ export default function LiveSession() {
             </div>
 
             {/* Form Score card — bottom-left, overlapping phone */}
-            <div className="hidden md:block absolute z-[4] bottom-[60px] left-[-50px] min-w-[150px] rounded-[14px] border border-white/[0.13] bg-[rgba(10,10,12,0.93)] backdrop-blur-[16px] px-5 py-4">
+            <div className="hidden md:block absolute z-[4] bottom-[60px] left-[-50px] min-w-[150px] rounded-[14px] border border-white/[0.13] bg-[rgba(10,10,12,0.93)] backdrop-blur-[16px] px-5 py-4 motion-safe:animate-[float-gentle_3.5s_ease-in-out_infinite]">
               <div className="text-[10px] font-bold uppercase tracking-[0.5px] text-[#52585f] mb-1.5">
                 Form Score
               </div>
@@ -80,7 +80,7 @@ export default function LiveSession() {
             </div>
 
             {/* Reps Done card — top-right, overlapping phone */}
-            <div className="hidden md:block absolute z-[4] top-[60px] right-[-50px] min-w-[140px] rounded-[14px] border border-white/[0.13] bg-[rgba(10,10,12,0.93)] backdrop-blur-[16px] px-5 py-4">
+            <div className="hidden md:block absolute z-[4] top-[60px] right-[-50px] min-w-[140px] rounded-[14px] border border-white/[0.13] bg-[rgba(10,10,12,0.93)] backdrop-blur-[16px] px-5 py-4 motion-safe:animate-[float-gentle_3.5s_ease-in-out_infinite] motion-safe:[animation-delay:0.6s]">
               <div className="text-[10px] font-bold uppercase tracking-[0.5px] text-[#52585f] mb-1.5">
                 Reps Done
               </div>

@@ -61,13 +61,14 @@ export default function RecordsDashboard() {
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, ease: "easeOut" }}
+          className="mx-auto w-full max-w-[280px] py-5"
         >
           <img
             src="/images/personal-goals.png"
             alt="FORMAI personal records dashboard on mobile"
-            className="block w-full h-auto max-w-[260px] mx-auto md:max-w-full md:mx-0 rounded-[36px] bg-[#090909] border-[1.5px] border-white/[0.12] shadow-[0_40px_80px_rgba(0,0,0,0.45)] object-contain"
+            className="mx-auto block h-auto w-full max-w-[260px] rounded-[36px] border-[1.5px] border-white/[0.12] bg-[#090909] object-contain shadow-[0_40px_80px_rgba(0,0,0,0.45)]"
           />
-          <span className="block w-fit mx-auto mt-5 rounded-full border border-[#00e5a0]/[0.22] bg-[#00e5a0]/[0.10] px-5 py-2 text-[13px] font-bold text-[#00e5a0]">
+          <span className="block w-fit mx-auto mt-5 rounded-full border border-[#00e5a0]/[0.22] bg-[#00e5a0]/[0.10] px-5 py-2 text-[13px] font-bold text-[#00e5a0] motion-safe:animate-[float-gentle_3.5s_ease-in-out_infinite]">
             📊 Live from the FORMAI app
           </span>
         </motion.div>

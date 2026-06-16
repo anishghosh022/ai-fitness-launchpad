@@ -32,14 +32,14 @@ function CheckItem({ label }: { label: string }) {
   );
 }
 
-function Price({ dollars, suffix }: { dollars: string; suffix: string }) {
+function Price() {
   return (
     <div className="flex items-start gap-0">
-      <sup className="mt-[10px] inline-block text-[20px] text-[#f0f2f6]">$</sup>
+      <sup className="mt-[10px] inline-block text-[20px] text-[#f0f2f6]">₹</sup>
       <span className="font-['Space_Grotesk'] text-[52px] font-extrabold leading-none tracking-[-3px] text-[#f0f2f6]">
-        {dollars}
+        0
       </span>
-      <sub className="mb-[6px] self-end text-sm font-normal text-[#52585f]">{suffix}</sub>
+      <sub className="mb-[6px] self-end text-sm font-normal text-[#52585f]">/mo</sub>
     </div>
   );
 }
@@ -103,10 +103,10 @@ export default function Pricing() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5, ease: "easeOut" }}
-          className="rounded-[20px] border border-white/[0.07] bg-[#1a1b1d] p-8"
+          className="rounded-[20px] border border-white/[0.07] bg-[#1a1b1d] p-8 transition-[transform,box-shadow] duration-[250ms] hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(0,0,0,0.45)]"
         >
           <div className="mb-4 text-[11px] uppercase tracking-[0.8px] text-[#52585f]">Free</div>
-          <Price dollars="0" suffix="/mo" />
+          <Price />
           <p className="mb-6 min-h-10 text-[13px] text-[#52585f]">Perfect for getting started</p>
           <button className="mb-6 w-full rounded-[10px] border border-white/[0.13] bg-transparent py-3 text-sm font-bold text-[#f0f2f6]">
             Get Started
@@ -124,17 +124,17 @@ export default function Pricing() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5, delay: 0.1, ease: "easeOut" }}
-          className="order-first md:order-none relative rounded-[20px] border border-[#00e5a0]/[0.35] bg-gradient-to-br from-[#071510] to-[#040d08] p-8"
+          className="order-first md:order-none relative rounded-[20px] border border-[#00e5a0]/[0.35] bg-gradient-to-br from-[#071510] to-[#040d08] p-8 transition-[transform,box-shadow] duration-[250ms] hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(0,229,160,0.15)]"
         >
           <span className="absolute -top-[13px] left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-[#00e5a0] px-4 py-1 text-[10px] font-extrabold tracking-[0.5px] text-[#03100a]">
             Most Popular
           </span>
           <div className="mb-4 text-[11px] uppercase tracking-[0.8px] text-[#52585f]">Pro</div>
-          {yearly ? <Price dollars="8" suffix=".99/mo" /> : <Price dollars="12" suffix=".99/mo" />}
+          <Price />
           <p className="mb-6 min-h-10 text-[13px] text-[#52585f]">
             Everything you need to train seriously
           </p>
-          <button className="mb-6 w-full rounded-[10px] bg-[#00e5a0] py-3 text-sm font-extrabold text-[#03100a]">
+          <button className="mb-6 w-full rounded-[10px] bg-[#00e5a0] py-3 text-sm font-extrabold text-[#03100a] shadow-[0_4px_14px_rgba(0,229,160,0.25)]">
             Analyse My Form Free
           </button>
           <ul>
@@ -150,14 +150,10 @@ export default function Pricing() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5, delay: 0.2, ease: "easeOut" }}
-          className="rounded-[20px] border border-white/[0.07] bg-[#1a1b1d] p-8"
+          className="rounded-[20px] border border-white/[0.07] bg-[#1a1b1d] p-8 transition-[transform,box-shadow] duration-[250ms] hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(0,0,0,0.45)]"
         >
           <div className="mb-4 text-[11px] uppercase tracking-[0.8px] text-[#52585f]">Elite</div>
-          {yearly ? (
-            <Price dollars="17" suffix=".49/mo" />
-          ) : (
-            <Price dollars="24" suffix=".99/mo" />
-          )}
+          <Price />
           <p className="mb-6 min-h-10 text-[13px] text-[#52585f]">
             For coaches and serious athletes
           </p>

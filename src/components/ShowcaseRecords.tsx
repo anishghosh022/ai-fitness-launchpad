@@ -27,35 +27,38 @@ export default function ShowcaseRecords() {
               className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[380px] h-[380px] rounded-full bg-[radial-gradient(circle,rgba(0,229,160,0.10)_0%,transparent_70%)] z-[1] pointer-events-none"
             />
 
-            {/* Phone */}
-            <div className="relative z-[2] max-w-[260px] w-full mx-auto py-[30px] rounded-[36px] border-[1.5px] border-white/[0.15] bg-[#090909] shadow-[0_40px_80px_rgba(0,0,0,0.7)] overflow-hidden">
-              <img
-                src="/images/personal-goals.png"
-                alt="FORMAI personal records dashboard showing best reps and form scores per exercise"
-                className="block max-w-[260px] w-full h-auto object-contain rounded-[34px]"
-              />
-            </div>
+            {/* Tight wrapper — phone + cards positioned relative to it */}
+            <div className="relative z-[2] w-[260px]">
+              {/* Phone */}
+              <div className="rounded-[36px] border-[1.5px] border-white/[0.15] bg-[#090909] shadow-[0_40px_80px_rgba(0,0,0,0.7)] overflow-hidden">
+                <img
+                  src="/images/personal-goals.png"
+                  alt="FORMAI personal records dashboard showing best reps and form scores per exercise"
+                  className="block w-full h-auto rounded-[34px]"
+                />
+              </div>
 
-            {/* Best Form card — top-left, overlapping phone */}
-            <div className="hidden md:block absolute z-[4] top-[60px] left-[-50px] min-w-[150px] rounded-[14px] border border-white/[0.13] bg-[rgba(10,10,12,0.93)] backdrop-blur-[16px] px-5 py-4">
-              <div className="text-[10px] font-bold uppercase tracking-[0.5px] text-[#52585f] mb-1.5">
-                Best Form
+              {/* Best Form card — top-left, overlapping phone edge */}
+              <div className="hidden md:block absolute z-[4] top-[60px] left-[-50px] min-w-[150px] rounded-[14px] border border-white/[0.13] bg-[rgba(10,10,12,0.93)] backdrop-blur-[16px] px-5 py-4 motion-safe:animate-[float-gentle_3.5s_ease-in-out_infinite]">
+                <div className="text-[10px] font-bold uppercase tracking-[0.5px] text-[#52585f] mb-1.5">
+                  Best Form
+                </div>
+                <div className="font-['Space_Grotesk'] text-[28px] font-extrabold text-[#00e5a0] tracking-[-1px] leading-none">
+                  93%
+                </div>
+                <div className="mt-1 text-[11px] text-[#52585f]">Highest AI score</div>
               </div>
-              <div className="font-['Space_Grotesk'] text-[28px] font-extrabold text-[#00e5a0] tracking-[-1px] leading-none">
-                93%
-              </div>
-              <div className="mt-1 text-[11px] text-[#52585f]">Highest AI score</div>
-            </div>
 
-            {/* Best Session card — bottom-right, overlapping phone */}
-            <div className="hidden md:block absolute z-[4] bottom-[60px] right-[-50px] min-w-[140px] rounded-[14px] border border-white/[0.13] bg-[rgba(10,10,12,0.93)] backdrop-blur-[16px] px-5 py-4">
-              <div className="text-[10px] font-bold uppercase tracking-[0.5px] text-[#52585f] mb-1.5">
-                Best Session
+              {/* Best Session card — bottom-right, overlapping phone edge */}
+              <div className="hidden md:block absolute z-[4] bottom-[60px] right-[-50px] min-w-[140px] rounded-[14px] border border-white/[0.13] bg-[rgba(10,10,12,0.93)] backdrop-blur-[16px] px-5 py-4 motion-safe:animate-[float-gentle_3.5s_ease-in-out_infinite] motion-safe:[animation-delay:0.6s]">
+                <div className="text-[10px] font-bold uppercase tracking-[0.5px] text-[#52585f] mb-1.5">
+                  Best Session
+                </div>
+                <div className="font-['Space_Grotesk'] text-[28px] font-extrabold text-[#00e5a0] tracking-[-1px] leading-none">
+                  42
+                </div>
+                <div className="mt-1 text-[11px] text-[#52585f]">kcal burned</div>
               </div>
-              <div className="font-['Space_Grotesk'] text-[28px] font-extrabold text-[#00e5a0] tracking-[-1px] leading-none">
-                42
-              </div>
-              <div className="mt-1 text-[11px] text-[#52585f]">kcal burned</div>
             </div>
           </motion.div>
 

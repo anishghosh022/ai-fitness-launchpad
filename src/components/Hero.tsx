@@ -1,5 +1,4 @@
 import { motion } from "framer-motion";
-import { Play } from "lucide-react";
 
 const stats = [
   { value: "93", accent: "%", label: "Avg AI form score" },
@@ -19,34 +18,24 @@ export default function Hero() {
         <img
           src="/images/gym-background.jpeg"
           alt=""
-          className="absolute inset-0 w-full h-full object-cover object-center opacity-[0.32]"
+          className="absolute inset-0 w-full h-full object-cover object-center opacity-[0.28] [filter:contrast(0.9)_brightness(1.05)]"
         />
-        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(8,9,10,0.88)_0%,rgba(8,9,10,0.45)_50%,rgba(8,9,10,0.10)_100%)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(8,9,10,0.85)_0%,rgba(8,9,10,0.40)_50%,rgba(8,9,10,0.08)_100%)]" />
       </div>
 
       <div className="relative z-10 w-full max-w-7xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-[45fr_55fr] gap-16 lg:gap-12 items-center">
           {/* Left column */}
           <div className="text-center lg:text-left">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-[#00e5a0]/30 bg-[#00e5a0]/10 text-[#00e5a0] text-xs font-semibold uppercase tracking-[0.15em] mb-10"
-            >
-              <span className="w-1.5 h-1.5 rounded-full bg-[#00e5a0] animate-pulse" />
-              AI-Powered Fitness Trainer
-            </motion.div>
-
             <motion.h1
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.1 }}
               className="font-['Space_Grotesk'] font-extrabold text-5xl sm:text-6xl md:text-7xl lg:text-[72px] leading-none tracking-[-0.028em] text-white"
             >
-              LESS PLANNING.
+              AI-Powered
               <br />
-              <span className="text-[#00e5a0]">MORE GAINS.</span>
+              <span className="text-[#00e5a0]">Fitness Trainer</span>
             </motion.h1>
 
             <motion.p
@@ -66,15 +55,9 @@ export default function Hero() {
               className="mt-10 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4"
             >
               <a href="/ai-workout">
-                <button className="bg-[#00e5a0] text-black font-bold text-base rounded-[8px] px-7 py-3.5 hover:bg-[#00e5a0]/90 transition-colors">
+                <button className="bg-[#00e5a0] text-black font-bold text-base rounded-[8px] px-7 py-3.5 shadow-[0_4px_14px_rgba(0,229,160,0.25)] hover:bg-[#00ffb5] transition-colors">
                   Analyse My Form Free
                 </button>
-              </a>
-              <a
-                href="#ai-coach"
-                className="inline-flex items-center justify-center gap-2 bg-[#1a1b1d] text-white font-semibold text-base rounded-[8px] border border-white/[0.15] px-7 py-3.5 hover:border-white/30 transition-colors"
-              >
-                <Play size={16} className="fill-current" /> Watch Demo
               </a>
             </motion.div>
 

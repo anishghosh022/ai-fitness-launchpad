@@ -79,9 +79,8 @@ export default function Footer() {
         ))}
       </div>
 
-      <div className="flex items-center justify-between border-t border-white/[0.07] pt-7 max-[768px]:flex-col max-[768px]:gap-4 max-[768px]:text-center">
-        <p className="text-xs text-[#52585f]">© 2025 FORMAI Inc. All rights reserved.</p>
-        <div className="flex items-center gap-3 max-[768px]:justify-center">
+      <div className="flex items-center justify-end border-t border-white/[0.07] pt-7">
+        <div className="flex items-center gap-3">
           {socials.map(({ Icon, label }) => (
             <a
               key={label}

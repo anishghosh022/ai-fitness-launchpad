@@ -54,9 +54,9 @@ export default function AICoach() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: i * 0.1, ease: "easeOut" }}
-            className="relative overflow-hidden rounded-[20px] border border-white/[0.07] bg-[#1a1b1d] p-[30px] max-[480px]:p-5 transition-[border-color,transform] duration-[250ms] hover:border-[#00e5a0]/[0.22] hover:-translate-y-1 after:content-[''] after:absolute after:-top-[60px] after:-right-[60px] after:w-[160px] after:h-[160px] after:rounded-full after:bg-[radial-gradient(circle,rgba(0,229,160,0.06)_0%,transparent_70%)] after:pointer-events-none"
+            className="group relative overflow-hidden rounded-[20px] border border-white/[0.07] bg-[#1a1b1d] p-[30px] max-[480px]:p-5 transition-[border-color,transform,box-shadow] duration-[250ms] hover:border-[#00e5a0]/[0.35] hover:-translate-y-[6px] hover:shadow-[0_16px_32px_rgba(0,0,0,0.4)] after:content-[''] after:absolute after:-top-[60px] after:-right-[60px] after:w-[160px] after:h-[160px] after:rounded-full after:bg-[radial-gradient(circle,rgba(0,229,160,0.06)_0%,transparent_70%)] after:pointer-events-none"
           >
-            <div className="relative z-[1] w-12 h-12 rounded-[13px] bg-[#00e5a0]/[0.08] border border-[#00e5a0]/[0.22] flex items-center justify-center mb-[22px]">
+            <div className="relative z-[1] w-12 h-12 rounded-[13px] bg-[#00e5a0]/[0.08] border border-[#00e5a0]/[0.22] flex items-center justify-center mb-[22px] transition-transform duration-[250ms] group-hover:scale-[1.08]">
               <c.icon size={22} strokeWidth={1.8} className="text-[#00e5a0]" />
             </div>
             <h3 className="relative z-[1] font-['Space_Grotesk'] font-bold text-[17px] tracking-[-0.3px] mb-[10px] text-[#f0f2f6]">

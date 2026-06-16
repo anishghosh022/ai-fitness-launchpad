@@ -70,9 +70,9 @@ export default function SmartFeatures() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: i * 0.05, ease: "easeOut" }}
-            className="bg-[#1a1b1d] p-[30px] transition-colors duration-200 hover:bg-[#202124]"
+            className="group bg-[#1a1b1d] p-[30px] transition-[background-color,box-shadow] duration-[250ms] hover:bg-[#202124] hover:shadow-[inset_0_0_0_1px_rgba(0,229,160,0.2)]"
           >
-            <div className="w-[42px] h-[42px] rounded-[10px] bg-[#00e5a0]/[0.08] border border-[#00e5a0]/[0.22] flex items-center justify-center mb-[18px]">
+            <div className="w-[42px] h-[42px] rounded-[10px] bg-[#00e5a0]/[0.08] border border-[#00e5a0]/[0.22] flex items-center justify-center mb-[18px] transition-transform duration-[250ms] group-hover:scale-[1.08]">
               <f.icon size={20} strokeWidth={1.8} className="text-[#00e5a0]" />
             </div>
             <h3 className="font-['Space_Grotesk'] font-semibold text-[15px] tracking-[-0.3px] mb-2 text-[#f0f2f6]">

@@ -8,6 +8,29 @@
 html {
   scroll-behavior: smooth;
 }
+
+/* ── Phone badge float animation ──────────────────────────────────────────── */
+@keyframes float-gentle {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-6px); }
+}
+
+/* ── Button interaction polish ─────────────────────────────────────────────── */
+button {
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease,
+              transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+}
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 229, 160, 0.25);
+}
+button:active {
+  transform: translateY(0px) scale(0.97);
+  box-shadow: 0 2px 8px rgba(0, 229, 160, 0.15);
+  filter: brightness(0.95);
+  transition-duration: 80ms;
+}
+
 body {
   font-family: "Inter", system-ui, sans-serif;
 }

@@ -3,16 +3,14 @@ import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import LiveSession from "@/components/LiveSession";
 import ShowcaseRecords from "@/components/ShowcaseRecords";
-import HowItWorks from "@/components/HowItWorks";
+import ProcessSteps from "@/components/ProcessSteps";
 import ShowcaseSessions from "@/components/ShowcaseSessions";
 import AICoach from "@/components/AICoach";
 import RecordsDashboard from "@/components/RecordsDashboard";
 import RealSessions from "@/components/RealSessions";
-import ProcessSteps from "@/components/ProcessSteps";
 import SmartFeatures from "@/components/SmartFeatures";
 import Pricing from "@/components/Pricing";
 import FAQ from "@/components/FAQ";
-import CTABanner from "@/components/CTABanner";
 import Footer from "@/components/Footer";
 
 export const Route = createFileRoute("/")({
@@ -42,15 +40,13 @@ function Index() {
       <Hero />
       <LiveSession />
       <ShowcaseRecords />
-      <HowItWorks />
+      <ProcessSteps />
       <ShowcaseSessions />
       <AICoach />
       <RecordsDashboard />
       <RealSessions />
-      <Pricing />
-      <CTABanner />
-      <ProcessSteps />
       <SmartFeatures />
+      <Pricing />
       <FAQ />
       <Footer />
     </main>

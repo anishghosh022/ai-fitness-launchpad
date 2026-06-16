@@ -6,7 +6,7 @@ import { Menu, X } from "lucide-react";
 const links = [
   { label: "Features", href: "#features" },
   { label: "How It Works", href: "#how-it-works" },
-  { label: "Pricing", href: "#pricing" },
+  { label: "AI Live", href: "#live-session" },
   { label: "AI Coach", href: "#ai-coach" },
 ];
 
@@ -81,13 +81,13 @@ export default function Navbar() {
           <div className="hidden md:flex items-center gap-4">
             <Link
               to="/auth/login"
-              className="text-sm font-medium text-[#B0B0B0] hover:text-[#F5F5F5] px-2 transition-colors"
+              className="text-sm font-medium text-[#B0B0B0] hover:text-[#F5F5F5] px-2 transition-[color,transform] hover:-translate-y-0.5 active:scale-[0.97]"
             >
               Log In
             </Link>
             <Link
               to="/auth/signup"
-              className="text-sm font-bold bg-[#00e5a0] text-black px-5 py-2.5 rounded-[8px] hover:bg-[#00e5a0]/90 transition-colors"
+              className="text-sm font-bold bg-[#00e5a0] text-black px-5 py-2.5 rounded-[8px] hover:bg-[#00e5a0]/90 transition-[color,background-color,transform,box-shadow] hover:-translate-y-0.5 hover:shadow-[0_8px_20px_rgba(0,229,160,0.3)] active:scale-[0.97] active:translate-y-0"
             >
               Try FORMAI
             </Link>
